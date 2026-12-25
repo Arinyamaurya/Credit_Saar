@@ -1,29 +1,100 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Download from "../components/Download";
+import { Arcs, Person, TEACH_ART, Untangle } from "../components/art";
+import { AUDIENCE, BENEFITS, COURSE_PATH } from "../lib/data";
+import T from "../components/T";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "CreditSaar is a guided credit education platform that explains credit scores, credit reports and responsible borrowing in a practical, accessible way.",
+};
+
+const BEFORE = ["Scattered articles", "Confusing financial jargon", "Not knowing how a score is calculated", "Not knowing what a credit report shows"];
+const AFTER = ["One clear course path", "Clear explanations and practical examples", "Knowing the main factors behind a score", "Reading the key sections of a report"];
 
 export default function About() {
   return (
     <>
-      <div className="wrap ph">
-        <span className="kicker">About Credit Saar</span>
-        <h1>A practical school for <mark>credit advisors</mark></h1>
-        <p className="lead">A rejected loan can change someone&apos;s plans. We train people to help, with accuracy and honesty.</p>
-      </div>
-      <div className="wrap grid g3">
-        <div className="card"><h3>Learn by doing</h3><p>You spend more time on case files than on slides, because that is how the skill is built.</p></div>
-        <div className="card"><h3>Honest advice only</h3><p>You will learn to fix genuine mistakes and to be upfront about what cannot be changed.</p></div>
-        <div className="card"><h3>Mentors on call</h3><p>Stuck on a report? Our mentors and support team are a message away.</p></div>
-      </div>
-      <div className="wrap" style={{ marginTop: 22 }}>
-        <div className="card" style={{ background: "linear-gradient(135deg,rgba(47,107,255,.55),rgba(34,211,238,.15))", borderColor: "rgba(95,212,255,.35)", padding: 44 }}>
-          <span className="kicker" style={{ color: "var(--sky)" }}>Our name</span>
-          <h2 style={{ color: "#fff" }}>Why &quot;Saar&quot;?</h2>
-          <p style={{ color: "#d6e4ff", fontSize: "1.15rem", maxWidth: "56ch" }}>Saar means essence. Credit can feel complicated, so we cut to what matters and teach it in the order you will need it.</p>
-          <Link className="btn white" href="/programs">Explore the program</Link>
+      <section className="hero home">
+        <Arcs />
+        <div className="wrap hero-in">
+          <div>
+            <h1><T>Credit education for better decisions</T></h1>
+            <p className="lead"><T>CreditSaar is a guided credit education platform. We help people understand credit scores, credit reports, borrowing decisions and practical ways to improve their credit.</T></p>
+            <Link className="btn outline-w" href={COURSE_PATH}><T>See what the course covers</T></Link>
+          </div>
+          <Untangle />
         </div>
-      </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="intro">
+            <h2><T>From uncertainty to informed action</T></h2>
+            <p className="lead"><T>Your credit profile can influence how lenders assess applications for loans and credit cards. We explain how it works in a practical and accessible way, step by step.</T></p>
+          </div>
+          <div className="shift">
+            <div>
+              <h3><T>Learning alone</T></h3>
+              <ul>{BEFORE.map((x) => <li key={x}><T>{x}</T></li>)}</ul>
+            </div>
+            <div>
+              <h3><T>Learning with CreditSaar</T></h3>
+              <ul>{AFTER.map((x) => <li key={x}><T>{x}</T></li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <div className="saar">
+          <span lang="hi" aria-hidden="true">सार</span>
+          <div>
+            <h2><T>Why “Saar”?</T></h2>
+            <p><T>Saar means essence. Credit can feel complicated, so we cut to what matters and teach it in the order you will need it.</T></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <h2><T>How we teach</T></h2>
+          <ul className="tiles four">
+            {BENEFITS.slice(0, TEACH_ART.length).map(([t, d], i) => (
+              <li key={t}><div className="art">{TEACH_ART[i]}</div><div><h3><T>{t}</T></h3><p><T>{d}</T></p></div></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec tint">
+        <div className="wrap split mid">
+          <div>
+            <h2><T>Who we teach</T></h2>
+            <p className="lead"><T>You do not need to work in finance. The course begins with the fundamentals.</T></p>
+            <div className="faces">{AUDIENCE.map((x, i) => <Person key={x} i={i} />)}</div>
+          </div>
+          <ul className="chips">{AUDIENCE.map((x) => <li key={x}><T>{x}</T></li>)}</ul>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="intro">
+            <h2><T>What we do not promise</T></h2>
+            <p className="lead"><T>CreditSaar provides education and practical guidance. Individual results depend on personal circumstances, lender policies and the accuracy of the learner’s information. We do not guarantee:</T></p>
+          </div>
+          <ul className="nope">
+            <li><T>A particular credit-score increase</T></li>
+            <li><T>Loan approval</T></li>
+            <li><T>A financial outcome</T></li>
+          </ul>
+        </div>
+      </section>
+
+      <Download />
     </>
   );
 }

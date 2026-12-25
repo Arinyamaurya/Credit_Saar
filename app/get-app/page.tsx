@@ -1,61 +1,63 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import T from "../components/T";
-import Phones from "../components/Phones";
+import Download from "../components/Download";
 import LeadForm from "../components/LeadForm";
+import Phones from "../components/Phones";
 import { PlayBadge } from "../components/ui";
+import { APP_FEATURES, COURSE_PATH } from "../lib/data";
 
-export const metadata: Metadata = { title: "Android App" };
-
-const FEATURES: [string, string, string?][] = [
-  ["Live sessions", "One-tap join and a reminder before every class."],
-  ["Recordings", "Replay any session and resume where you stopped."],
-  ["Checkpoints", "Quick tests with instant results.", "c3t"],
-  ["Case Lab", "Work through sample reports on your phone."],
-  ["Batch updates", "Hear first about new batches and schedule changes."],
-  ["Ask a mentor", "Send a question to the team from inside the app."],
-];
+export const metadata: Metadata = {
+  title: "Credit Education App for Android",
+  description:
+    "Guided video lessons, saved progress, case studies, a certificate journey and in-app support. See everything in the CreditSaar credit education app.",
+};
 
 export default function GetApp() {
   return (
     <>
-      <div className="wrap ph">
-        <span className="kicker"><T k="a_k">Credit Saar for Android</T></span>
-        <h1>Your class, wherever you are</h1>
-        <p className="lead">Join live sessions, replay lessons, take checkpoints and open case files from one app.</p>
-        <div className="row">
-          <PlayBadge />
-          <a className="btn ghost" href="#app-waitlist">Get launch alerts</a>
-        </div>
-        <p className="meta" style={{ marginTop: 14 }}>Link points to the Play Store; replace with the final listing URL.</p>
-      </div>
-      <div className="wrap">
-        <div className="appb" style={{ gridTemplateColumns: "1fr" }}><Phones wide /></div>
-      </div>
-      <div className="sec" style={{ paddingBottom: 0 }}>
-        <div className="wrap">
-          <span className="kicker">Inside the app</span>
-          <h2>Made for busy learners</h2>
-          <div className="grid g3" style={{ marginTop: 28 }}>
-            {FEATURES.map(([t, d, k]) => (
-              <div className="card" key={t}><h3>{k ? <T k={k}>{t}</T> : t}</h3><p>{d}</p></div>
-            ))}
+      <section className="hero">
+        <div className="wrap hero-in">
+          <div>
+            <h1><T>Learn credit from your phone</T></h1>
+            <p className="lead"><T>Video lessons, practical case studies, progress tracking and learner support in one easy-to-use app.</T></p>
+            <div className="row">
+              <PlayBadge label="Get the CreditSaar app on Google Play" />
+              <Link className="btn ghost" href={COURSE_PATH}><T>See what the course covers</T></Link>
+            </div>
           </div>
+          <Phones />
         </div>
-      </div>
-      <div className="sec" id="app-waitlist" style={{ paddingBottom: 0 }}>
+      </section>
+
+      <section className="sec">
         <div className="wrap">
-          <div className="card formcard" style={{ maxWidth: 720 }}>
-            <h2 style={{ fontSize: "2rem" }}>Get a message when the app is live</h2>
+          <h2><T>What is in the app</T></h2>
+          <dl className="feat cols">
+            {APP_FEATURES.map(([t, d]) => <div key={t}><dt><T>{t}</T></dt><dd><T>{d}</T></dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section className="sec tint" id="app-waitlist">
+        <div className="wrap split">
+          <div>
+            <h2><T>Get launch alerts</T></h2>
+            <p><T>Leave your number and we will message you when the app is live.</T></p>
+          </div>
+          <div className="card formcard">
             <LeadForm>
               <div className="two">
                 <label htmlFor="w-name"><span><T k="l_name">Full name</T></span><input id="w-name" required autoComplete="name" /></label>
                 <label htmlFor="w-mob"><span><T k="l_mob">Mobile number</T></span><input id="w-mob" inputMode="tel" required autoComplete="tel" /></label>
               </div>
-              <button className="btn primary" type="submit" style={{ justifySelf: "start" }}>Notify me</button>
+              <button className="btn primary" type="submit"><T>Notify me</T></button>
             </LeadForm>
           </div>
         </div>
-      </div>
+      </section>
+
+      <Download />
     </>
   );
 }

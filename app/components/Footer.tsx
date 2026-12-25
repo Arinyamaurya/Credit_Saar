@@ -7,14 +7,14 @@ export default function Footer() {
       <div className="wrap">
         <div className="fg">
           <div>
-            <Link className="logo" href="/" aria-label="Credit Saar home">
+            <Link className="logo" href="/" aria-label="CreditSaar home">
               <img src="/logo-icon.png" alt="" width={44} height={32} />
               <span className="logo-text">
-                Credit <span className="accent">Saar</span>
+                Credit<span className="accent">Saar</span>
               </span>
             </Link>
             <p style={{ marginTop: 14, maxWidth: "34ch" }}>
-              <T k="ft">Practical training for aspiring credit advisors in India.</T>
+              <T k="ft2">Credit education for better decisions.</T>
             </p>
             <div className="soc">
               <a href="https://www.facebook.com/" rel="noopener">Facebook</a>
@@ -26,9 +26,6 @@ export default function Footer() {
           <div>
             <h4><T k="fl">Learn</T></h4>
             <ul>
-              <li><Link href="/programs"><T k="n_prog">Program</T></Link></li>
-              <li><Link href="/enroll"><T k="n_enroll">Enroll now</T></Link></li>
-              <li><Link href="/blog"><T k="n_ins">Insights</T></Link></li>
               <li><Link href="/faq"><T k="faq">FAQ</T></Link></li>
             </ul>
           </div>
@@ -36,7 +33,6 @@ export default function Footer() {
             <h4><T k="fc">Company</T></h4>
             <ul>
               <li><Link href="/about"><T k="about_us">About us</T></Link></li>
-              <li><Link href="/get-app"><T k="p3">Android app</T></Link></li>
               <li><Link href="/contact"><T k="n_contact">Contact us</T></Link></li>
             </ul>
           </div>
@@ -45,14 +41,16 @@ export default function Footer() {
             <ul>
               <li><Link href="/privacy"><T k="pp">Privacy Policy</T></Link></li>
               <li><Link href="/terms"><T k="tc">Terms &amp; Conditions</T></Link></li>
+              <li><Link href="/refund-policy"><T k="rp">Refund Policy</T></Link></li>
               <li><Link href="/disclaimer"><T k="dc">Disclaimer</T></Link></li>
             </ul>
           </div>
         </div>
         <div className="fine">
           <p>
-            © 2026 Credit Saar. All rights reserved. We provide training and do not guarantee credit, loan or income outcomes. See the{" "}
-            <Link href="/disclaimer" style={{ textDecoration: "underline" }}>disclaimer</Link>.
+            <T>© 2026 CreditSaar. All rights reserved. We provide education and do not guarantee a credit-score increase, loan approval or financial outcome.</T>{" "}
+            <T>See the</T>{" "}
+            <Link href="/disclaimer" style={{ textDecoration: "underline" }}><T>disclaimer</T></Link>.
           </p>
         </div>
       </div>

@@ -6,10 +6,10 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import translations from "./translations.json";
 
 export const LANGS = [
   { code: "en", label: "English" },
@@ -25,7 +25,20 @@ export const LANGS = [
 ] as const;
 
 const CODES: string[] = LANGS.map((l) => l.code);
-const TR = translations as Record<string, string[]>;
+type Dict = Record<string, string>;
+
+// One file per language, so a visitor downloads only the one they choose.
+const LOAD: Record<string, () => Promise<{ default: Dict }>> = {
+  hi: () => import("./tr/hi.json"),
+  mr: () => import("./tr/mr.json"),
+  gu: () => import("./tr/gu.json"),
+  bn: () => import("./tr/bn.json"),
+  ta: () => import("./tr/ta.json"),
+  te: () => import("./tr/te.json"),
+  kn: () => import("./tr/kn.json"),
+  ml: () => import("./tr/ml.json"),
+  pa: () => import("./tr/pa.json"),
+};
 
 type Ctx = {
   lang: string;
@@ -63,8 +76,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // Server HTML is always English; the saved language applies right after hydration.
   const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
+  const [dict, setDict] = useState<{ lang: string; words: Dict }>({ lang: "en", words: {} });
+  const words = dict.lang === lang ? dict.words : undefined;
+
+  // The page stays in English until the chosen language has loaded.
   useEffect(() => {
-    document.documentElement.lang = lang;
+    if (lang === "en") {
+      document.documentElement.lang = "en";
+      return;
+    }
+    let current = true;
+    LOAD[lang]().then((m) => {
+      if (!current) return;
+      document.documentElement.lang = lang;
+      setDict({ lang, words: m.default });
+    }, () => {});
+    return () => {
+      current = false;
+    };
   }, [lang]);
 
   const setLang = useCallback((l: string) => {
@@ -74,15 +103,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     listeners.forEach((cb) => cb());
   }, []);
 
-  const t = useCallback(
-    (key: string, fallback?: string) => {
-      const i = CODES.indexOf(lang);
-      const row = TR[key];
-      if (row && i > 0 && row[i]) return row[i];
-      return fallback ?? (row && row[0]) ?? "";
-    },
-    [lang],
-  );
+  const t = useCallback((key: string, fallback = "") => words?.[key] || fallback, [words]);
 
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;

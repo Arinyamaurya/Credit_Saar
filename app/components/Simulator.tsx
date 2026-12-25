@@ -12,7 +12,7 @@ function band(score: number, t: (k: string, f?: string) => string) {
 }
 
 export default function Simulator() {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   const [pay, setPay] = useState(95);
   const [util, setUtil] = useState(30);
   const [age, setAge] = useState(5);
@@ -35,7 +35,6 @@ export default function Simulator() {
   return (
     <div className="sim">
       <div>
-        <span className="kicker"><T k="s_k">Hands-on</T></span>
         <h2><T k="s_h">Feel how a credit score moves</T></h2>
         <p className="lead"><T k="s_l">Drag the sliders and watch the score react.</T></p>
         <div className="ctl">
@@ -47,7 +46,7 @@ export default function Simulator() {
           <input id="s-util" type="range" min={0} max={100} value={util} onChange={(e) => setUtil(+e.target.value)} />
         </div>
         <div className="ctl">
-          <label htmlFor="s-age"><span><T k="s3">Oldest account age</T></span> <output>{age} {age === 1 ? "yr" : "yrs"}</output></label>
+          <label htmlFor="s-age"><span><T k="s3">Oldest account age</T></span> <output>{age} {age === 1 ? t("yr", "yr") : t("yrs", "yrs")}</output></label>
           <input id="s-age" type="range" min={0} max={15} value={age} onChange={(e) => setAge(+e.target.value)} />
         </div>
         <div className="ctl" style={{ marginBottom: 0 }}>
@@ -56,7 +55,7 @@ export default function Simulator() {
         </div>
       </div>
       <div className="sres">
-        <svg viewBox="0 0 320 190" role="img" aria-label="Estimated score gauge">
+        <svg viewBox="0 0 320 202" role="img" aria-label={t("Estimated score gauge", "Estimated score gauge")}>
           <defs>
             <linearGradient id="sg" x1="0" x2="1">
               <stop offset="0" stopColor="#ef4565" />
@@ -64,16 +63,16 @@ export default function Simulator() {
               <stop offset="1" stopColor="#14b87a" />
             </linearGradient>
           </defs>
-          <path d="M30 172a130 130 0 0 1 260 0" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="20" strokeLinecap="round" />
+          <path d="M30 172a130 130 0 0 1 260 0" fill="none" stroke="#dbe5f8" strokeWidth="20" strokeLinecap="round" />
           <path d="M30 172a130 130 0 0 1 260 0" fill="none" stroke="url(#sg)" strokeWidth="20" strokeLinecap="round" strokeDasharray="408" strokeDashoffset={(408 * (1 - (score - 300) / 600)).toFixed(1)} />
-          <text x="160" y="142" textAnchor="middle" fontFamily="Sora,sans-serif" fontWeight="800" fontSize="64" fill="#fff">{score}</text>
-          <text x="30" y="188" fontSize="12" fontWeight="600" fill="#93a4d1">300</text>
-          <text x="290" y="188" textAnchor="end" fontSize="12" fontWeight="600" fill="#93a4d1">900</text>
+          <text x="160" y="142" textAnchor="middle" fontFamily="inherit" fontWeight="800" fontSize="64" fill="#0b1b3f">{score}</text>
+          <text x="30" y="200" fontSize="12" fontWeight="600" fill="#51608a">300</text>
+          <text x="290" y="200" textAnchor="end" fontSize="12" fontWeight="600" fill="#51608a">900</text>
         </svg>
         <div>
           <span className="band" style={{ color: b.color, background: b.bg }}>{b.text}</span>
         </div>
-        <p className="hint">{lang === "en" ? hint : ""}</p>
+        <p className="hint">{t(hint, hint)}</p>
         <p className="dis"><T k="s_dis">Illustrative teaching model, not how any credit bureau calculates scores.</T></p>
       </div>
     </div>
