@@ -1,5 +1,9 @@
-import Link from "next/link";
+"use client";
+
 import type { ReactNode } from "react";
+import { PLAY_URL } from "../lib/data";
+import { useLang } from "../lib/i18n";
+import T from "./T";
 
 export function PlayIcon() {
   return (
@@ -13,13 +17,14 @@ export function PlayIcon() {
 }
 
 export function PlayBadge({ label = "Get it on Google Play" }: { label?: string }) {
+  const { t } = useLang();
   return (
     <a
       className="play"
-      href="https://play.google.com/store"
+      href={PLAY_URL}
       target="_blank"
       rel="noopener"
-      aria-label={label}
+      aria-label={t(label, label)}
     >
       <PlayIcon />
       <span>
@@ -30,41 +35,15 @@ export function PlayBadge({ label = "Get it on Google Play" }: { label?: string 
   );
 }
 
-export function CheckIcon({ strokeWidth = 3 }: { strokeWidth?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12l5 5 9-10" />
-    </svg>
-  );
-}
 
-export function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 export function Faq({ q, children, open }: { q: string; children: ReactNode; open?: boolean }) {
   return (
     <details className="q" open={open}>
-      <summary>{q}</summary>
+      <summary><T>{q}</T></summary>
       <div>
-        <p>{children}</p>
+        <p><T>{children}</T></p>
       </div>
     </details>
   );
 }
-
-export function PageHead({ kicker, title, lead }: { kicker: ReactNode; title: ReactNode; lead?: ReactNode }) {
-  return (
-    <div className="wrap ph">
-      <span className="kicker">{kicker}</span>
-      <h1>{title}</h1>
-      {lead && <p className="lead">{lead}</p>}
-    </div>
-  );
-}
-
-export { Link };

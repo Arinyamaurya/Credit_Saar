@@ -3,20 +3,19 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { COURSE_PATH } from "../lib/data";
 import { LANGS, useLang } from "../lib/i18n";
 import T from "./T";
 
 const NAV = [
   { href: "/", key: "n_home", label: "Home" },
-  { href: "/programs", key: "n_prog", label: "Program" },
-  { href: "/get-app", key: "n_app", label: "Android App" },
-  { href: "/blog", key: "n_ins", label: "Insights" },
   { href: "/about", key: "n_about", label: "About" },
+  { href: COURSE_PATH, key: "n_learn", label: "Learning Path" },
   { href: "/contact", key: "n_contact", label: "Contact" },
 ];
 
-// Pages that are fully translated; the rest show a "partly translated" note.
-const TRANSLATED = ["/", "/enroll", "/contact"];
+// The legal pages stay in English until translations of them have been reviewed.
+const ENGLISH_ONLY = ["/privacy", "/terms", "/refund-policy", "/disclaimer"];
 
 export default function Header() {
   const pathname = usePathname();
@@ -27,7 +26,7 @@ export default function Header() {
 
   const isOn = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
-  const showNote = lang !== "en" && !TRANSLATED.includes(pathname);
+  const showNote = lang !== "en" && ENGLISH_ONLY.includes(pathname);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
 
@@ -40,16 +39,30 @@ export default function Header() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // Next.js keeps the scroll position when a link points to the page already open, so go to the top ourselves.
+  useEffect(() => {
+    const toTop = (e: MouseEvent) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.("a");
+      if (!a || a.target || a.hash || a.origin !== location.origin || a.pathname !== location.pathname) return;
+      setOpenAt(null);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    document.addEventListener("click", toTop);
+    return () => document.removeEventListener("click", toTop);
+  }, []);
+
   const currentLangLabel = LANGS.find((l) => l.code === lang)?.label || "English";
 
   return (
     <>
       <header className="top">
         <div className="wrap bar">
-          <Link className="logo" href="/" aria-label="Credit Saar home">
+          <Link className="logo" href="/" aria-label="CreditSaar home">
             <img src="/logo-icon.png" alt="" width={44} height={32} />
             <span className="logo-text">
-              Credit <span className="accent">Saar</span>
+              Credit<span className="accent">Saar</span>
             </span>
           </Link>
           <button
@@ -113,9 +126,6 @@ export default function Header() {
                 </ul>
               )}
             </div>
-            <Link className="btn primary" href="/enroll">
-              <T k="n_enroll">Enroll Now</T>
-            </Link>
           </nav>
         </div>
       </header>
