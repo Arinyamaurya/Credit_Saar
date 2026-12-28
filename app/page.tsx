@@ -1,22 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import T from "./components/T";
-import { Arcs, Certificate, LEARN_ART, Person } from "./components/art";
+import { Certificate } from "./components/art";
 import Download from "./components/Download";
-import Phones from "./components/Phones";
+import HandPhone from "./components/HandPhone";
+import Qr from "./components/Qr";
 import ReportReader from "./components/ReportReader";
 import Simulator from "./components/Simulator";
 import Topics from "./components/Topics";
 import { Faq, PlayBadge } from "./components/ui";
 import { APP_FEATURES, AUDIENCE, COURSE_PATH, FAQS, LEARN, NO_GUARANTEE, OUTCOMES } from "./lib/data";
-
-// The home page shows the features a new visitor cares about; /get-app lists all of them.
-const HOME_FEATURES = ["Guided video lessons", "Saved progress and watch position", "Practical case studies", "Help and support"];
+import { HERO, HOME, LEARN_PHOTOS, PEOPLE_PHOTOS } from "./photos";
 
 export default function Home() {
   return (
     <>
-      <section className="hero home">
-        <Arcs />
+      <section className="hero home shot">
         <div className="wrap hero-in">
           <div>
             <h1>
@@ -30,8 +29,12 @@ export default function Home() {
               <Link className="btn outline-w" href={COURSE_PATH}><T k="see2">See what the course covers</T></Link>
             </div>
             <p className="meta"><T k="free">Start with the free introduction.</T></p>
+            <Qr />
           </div>
-          <ReportReader />
+          <div className="hero-side">
+            <div className="hero-photo"><Image src={HERO} alt="" preload placeholder="blur" sizes="(max-width: 1199px) 100vw, 64vw" /></div>
+            <ReportReader />
+          </div>
         </div>
       </section>
 
@@ -42,8 +45,8 @@ export default function Home() {
             <p className="lead"><T k="why_p">Your credit profile can influence how lenders assess applications for loans and credit cards. Yet many people do not know how scores are calculated, what a credit report contains, or how repayment affects future borrowing.</T></p>
           </div>
           <h3><T k="learn_h">With CreditSaar you can understand</T></h3>
-          <ul className="tiles">
-            {LEARN.map((x, i) => <li key={x}><div className="art">{LEARN_ART[i]}</div><p><T>{x}</T></p></li>)}
+          <ul className="tiles pics">
+            {LEARN.map((x, i) => <li key={x}><div className="art"><Image src={LEARN_PHOTOS[i]} alt="" placeholder="blur" sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 430px" /></div><p><T>{x}</T></p></li>)}
           </ul>
         </div>
       </section>
@@ -64,15 +67,15 @@ export default function Home() {
 
       <section className="sec deep">
         <div className="wrap split mid">
-          <Phones />
+          <HandPhone />
           <div>
             <h2><T k="app_h">One clear path, on your phone</T></h2>
             <dl className="feat">
-              {APP_FEATURES.filter(([t]) => HOME_FEATURES.includes(t)).map(([t, d]) => (
+              {APP_FEATURES.map(([t, d]) => (
                 <div key={t}><dt><T>{t}</T></dt><dd><T>{d}</T></dd></div>
               ))}
             </dl>
-            <Link className="btn outline-w" href="/get-app"><T k="app_b">See all app features</T></Link>
+            <Link className="btn outline-w" href={COURSE_PATH}><T k="see2">See what the course covers</T></Link>
           </div>
         </div>
       </section>
@@ -80,13 +83,16 @@ export default function Home() {
       <section className="sec">
         <div className="wrap people">
           <h2><T k="who_h">Who is CreditSaar for?</T></h2>
-          {AUDIENCE.map((x, i) => <div className="person" key={x}><Person i={i} /><p><T>{x}</T></p></div>)}
+          {AUDIENCE.map((x, i) => <div className="person" key={x}><Image src={PEOPLE_PHOTOS[i]} alt="" placeholder="blur" sizes="140px" /><p><T>{x}</T></p></div>)}
         </div>
       </section>
 
       <section className="sec tint">
         <div className="wrap split mid">
-          <Certificate />
+          <div className="certpic">
+            <Image src={HOME} alt="" placeholder="blur" sizes="(max-width: 860px) 100vw, 520px" />
+            <Certificate />
+          </div>
           <div>
             <h2><T k="out_h">What you can expect after the course</T></h2>
             <p className="lead"><T k="out_p">You should be better prepared to:</T></p>

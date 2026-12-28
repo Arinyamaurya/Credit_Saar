@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Download from "../components/Download";
 import JsonLd from "../components/JsonLd";
+import Qr from "../components/Qr";
 import Topics from "../components/Topics";
-import { Arcs, Certificate, CourseMap, Person, TEACH_ART } from "../components/art";
+import { Certificate, TEACH_ART } from "../components/art";
 import { Faq, PlayBadge } from "../components/ui";
 import { AUDIENCE, BENEFITS, FAQS, LEARN, NO_GUARANTEE, OUTCOMES, SEO_KEYWORDS } from "../lib/data";
+import { CLASSROOM, LEARNER, LESSON } from "../photos";
 import T from "../components/T";
 
 const DESCRIPTION =
@@ -21,8 +24,7 @@ export default function Course() {
   return (
     <>
       <JsonLd data={{ "@type": "Course", name: "CreditSaar credit score course", description: DESCRIPTION, provider: { "@type": "Organization", name: "CreditSaar" } }} />
-      <section className="hero home">
-        <Arcs />
+      <section className="hero home wide">
         <div className="wrap hero-in">
           <div>
             <h1><T>A credit score course you can follow step by step</T></h1>
@@ -32,8 +34,9 @@ export default function Course() {
               <a className="btn outline-w" href="#topics"><T>Course topics</T></a>
             </div>
             <p className="meta"><T>Start with the free introduction.</T></p>
+            <Qr />
           </div>
-          <CourseMap />
+          <div className="wide-photo"><Image src={LESSON} alt="" preload placeholder="blur" sizes="(max-width: 960px) 100vw, 64vw" /></div>
         </div>
       </section>
 
@@ -65,8 +68,9 @@ export default function Course() {
               <li key={t}><div className="art">{TEACH_ART[i]}</div><div><h3><T>{t}</T></h3><p><T>{d}</T></p></div></li>
             ))}
             <li className="more">
-              <h3><T>See everything the app can do</T></h3>
-              <Link className="btn outline-w" href="/get-app"><T>App features</T></Link>
+              <h3><T>Get the CreditSaar app on Google Play</T></h3>
+              <Qr />
+              <PlayBadge label="Get the CreditSaar app on Google Play" />
             </li>
           </ul>
         </div>
@@ -77,7 +81,7 @@ export default function Course() {
           <div>
             <h2><T>Who the course is for</T></h2>
             <p className="lead"><T>It suits complete beginners as well as people who already work with loans and credit.</T></p>
-            <div className="faces">{AUDIENCE.map((x, i) => <Person key={x} i={i} />)}</div>
+            <Image className="photo" src={CLASSROOM} alt="" placeholder="blur" sizes="(max-width: 860px) 100vw, 560px" />
           </div>
           <ul className="chips">{AUDIENCE.map((x) => <li key={x}><T>{x}</T></li>)}</ul>
         </div>
@@ -85,7 +89,10 @@ export default function Course() {
 
       <section className="sec">
         <div className="wrap split mid">
-          <Certificate />
+          <div className="certpic">
+            <Image src={LEARNER} alt="" placeholder="blur" sizes="(max-width: 860px) 100vw, 520px" />
+            <Certificate />
+          </div>
           <div>
             <h2><T>After the course</T></h2>
             <p className="lead"><T>You should be better prepared to:</T></p>

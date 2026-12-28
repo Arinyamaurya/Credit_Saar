@@ -42,7 +42,7 @@ export default function Contact() {
           <ul className="tiles help">
             <li>
               <div className="art">{TEACH_ART[5]}</div>
-              <div><h3><T>Already learning with us?</T></h3><p><T>Raise a support ticket inside the app. You can follow replies and continue the conversation there.</T></p><Link href="/get-app"><T>See how the app works</T></Link></div>
+              <div><h3><T>Already learning with us?</T></h3><p><T>Raise a support ticket inside the app. You can follow replies and continue the conversation there.</T></p><Link href="/creditsaar-credit-score-course"><T>See how the app works</T></Link></div>
             </li>
             <li>
               <div className="art">{TEACH_ART[1]}</div>
