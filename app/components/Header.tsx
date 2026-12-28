@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { COURSE_PATH } from "../lib/data";
+import { COURSE_PATH, PLAY_URL } from "../lib/data";
 import { LANGS, useLang } from "../lib/i18n";
 import T from "./T";
 
@@ -60,19 +60,14 @@ export default function Header() {
       <header className="top">
         <div className="wrap bar">
           <Link className="logo" href="/" aria-label="CreditSaar home">
-            <img src="/logo-icon.png" alt="" width={44} height={32} />
-            <span className="logo-text">
-              Credit<span className="accent">Saar</span>
+            <img src="/logo-icon.png" alt="" width={101} height={48} />
+            <span>
+              <span className="logo-text">
+                Credit<span className="accent">Saar</span>
+              </span>
+              <small className="logo-tag"><T>Credit education for better decisions</T></small>
             </span>
           </Link>
-          <button
-            className="burger"
-            aria-expanded={open}
-            aria-controls="mainnav"
-            onClick={() => setOpenAt(open ? null : pathname)}
-          >
-            <T k="menu">Menu</T>
-          </button>
           <nav className={`main${open ? " open" : ""}`} id="mainnav" aria-label="Main">
             <div className="navlinks">
               {NAV.map((n) => (
@@ -80,6 +75,10 @@ export default function Header() {
                   <T k={n.key}>{n.label}</T>
                 </Link>
               ))}
+              <a className="navapp" href={PLAY_URL} target="_blank" rel="noopener" onClick={() => setOpenAt(null)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16" /></svg>
+                <T>Download the app</T>
+              </a>
             </div>
             <div className={`lang-dropdown${langOpen ? " open" : ""}`} ref={langRef}>
               <button
@@ -127,6 +126,21 @@ export default function Header() {
               )}
             </div>
           </nav>
+          <a className="getapp" href={PLAY_URL} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16" /></svg>
+            <T>Get the app</T>
+          </a>
+          <button
+            className="burger"
+            aria-label={t("menu", "Menu")}
+            aria-expanded={open}
+            aria-controls="mainnav"
+            onClick={() => setOpenAt(open ? null : pathname)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+            </svg>
+          </button>
         </div>
       </header>
       <div className="langnote" hidden={!showNote} role="status">

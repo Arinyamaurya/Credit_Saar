@@ -2,8 +2,7 @@
 
 export const COURSE_PATH = "/creditsaar-credit-score-course";
 
-// TODO before launch: replace with the app's own listing, and regenerate lib/qr-path.ts,
-// whose QR code also encodes this general Play Store address.
+// TODO before launch: replace with the app's own listing. Every Play button and QR code reads this one link.
 export const PLAY_URL = "https://play.google.com/store";
 
 export const SEO_TITLE = "CreditSaar | Learn Credit Scores, Credit Reports and Credit Improvement";
@@ -48,14 +47,8 @@ export const BENEFITS: [string, string][] = [
 export const APP_FEATURES: [string, string][] = [
   ["Guided video lessons", "Stream lessons in a focused, mobile-friendly player. They are organised by course and module, so you always know where to continue."],
   ["Saved progress and watch position", "CreditSaar remembers your progress and where you stopped, so you can return to a lesson without starting over."],
-  ["Sequential learning path", "In the full course, lessons are designed to unlock in order. You complete the current lesson before moving to the next one."],
-  ["Free introductory learning", "A free demo or preview lesson can help you understand the teaching style and course value before unlocking the full course."],
   ["Practical case studies", "See examples of credit-report issues, repayment situations and possible resolution approaches."],
-  ["Course completion and certificate", "Track completed lessons and work towards course completion. Certificate availability is tied to completing the required learning milestones."],
-  ["Learner profile", "Keep your personal details, preferred language and profile photo in one place."],
-  ["Notifications", "Receive and review important course or account notifications inside the app."],
   ["Help and support", "Raise a ticket, follow replies and continue a support conversation without leaving the app."],
-  ["Secure student access", "Sessions and protected course media use authenticated access. The Android app also uses secure-window protection to reduce screenshots and screen recording."],
 ];
 
 export const AUDIENCE: string[] = [

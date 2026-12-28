@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Download from "../components/Download";
-import { Arcs, Person, TEACH_ART, Untangle } from "../components/art";
+import { TEACH_ART } from "../components/art";
 import { AUDIENCE, BENEFITS, COURSE_PATH } from "../lib/data";
+import { CASES, GROUP, PEOPLE_PHOTOS } from "../photos";
 import T from "../components/T";
 
 export const metadata: Metadata = {
@@ -17,15 +19,14 @@ const AFTER = ["One clear course path", "Clear explanations and practical exampl
 export default function About() {
   return (
     <>
-      <section className="hero home">
-        <Arcs />
+      <section className="hero home arch">
         <div className="wrap hero-in">
           <div>
             <h1><T>Credit education for better decisions</T></h1>
             <p className="lead"><T>CreditSaar is a guided credit education platform. We help people understand credit scores, credit reports, borrowing decisions and practical ways to improve their credit.</T></p>
             <Link className="btn outline-w" href={COURSE_PATH}><T>See what the course covers</T></Link>
           </div>
-          <Untangle />
+          <Image className="arch-photo" src={GROUP} alt="" preload placeholder="blur" sizes="(max-width: 960px) 100vw, 660px" />
         </div>
       </section>
 
@@ -49,21 +50,39 @@ export default function About() {
       </section>
 
       <section className="wrap">
+        {/* Only the three letters of the word are requested. Yatra One is under the SIL Open Font License. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Yatra+One&text=%E0%A4%B8%E0%A4%BE%E0%A4%B0&display=swap" />
         <div className="saar">
-          <span lang="hi" aria-hidden="true">सार</span>
+          <svg className="saar-arcs" viewBox="0 0 200 200" aria-hidden="true"><circle cx="200" cy="0" r="104" strokeWidth="15" /><circle cx="200" cy="0" r="140" /><circle cx="200" cy="0" r="168" /></svg>
+          <svg className="saar-arcs" viewBox="0 0 200 200" aria-hidden="true"><circle cx="200" cy="0" r="104" strokeWidth="15" /><circle cx="200" cy="0" r="140" /><circle cx="200" cy="0" r="168" /></svg>
+          <div className="saar-word">
+            <span lang="hi" aria-hidden="true">सार</span>
+            <small><T>(Essence / Core)</T></small>
+          </div>
           <div>
             <h2><T>Why “Saar”?</T></h2>
-            <p><T>Saar means essence. Credit can feel complicated, so we cut to what matters and teach it in the order you will need it.</T></p>
+            <p><b><T>Saar means essence.</T></b> <T>Credit can feel complicated, so we cut to what matters and teach it in the order you will need it.</T></p>
+            <div className="saar-foot">
+              <ul>
+                <li><T>Focused on what matters</T></li>
+                <li><T>Step-by-step learning</T></li>
+              </ul>
+              <a href="#how-we-teach"><T>Our approach to learning</T><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6" /></svg></a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" id="how-we-teach">
         <div className="wrap">
           <h2><T>How we teach</T></h2>
-          <ul className="tiles four">
-            {BENEFITS.slice(0, TEACH_ART.length).map(([t, d], i) => (
-              <li key={t}><div className="art">{TEACH_ART[i]}</div><div><h3><T>{t}</T></h3><p><T>{d}</T></p></div></li>
+          <ul className="teach">
+            {BENEFITS.map(([t, d], i) => (
+              <li key={t}>
+                {i === 3 ? <Image src={CASES} alt="" placeholder="blur" sizes="(max-width: 700px) 100vw, 560px" /> : <div className="art">{TEACH_ART[i]}</div>}
+                <div><h3><T>{t}</T></h3><p><T>{d}</T></p></div>
+              </li>
             ))}
           </ul>
         </div>
@@ -74,7 +93,7 @@ export default function About() {
           <div>
             <h2><T>Who we teach</T></h2>
             <p className="lead"><T>You do not need to work in finance. The course begins with the fundamentals.</T></p>
-            <div className="faces">{AUDIENCE.map((x, i) => <Person key={x} i={i} />)}</div>
+            <div className="faces">{AUDIENCE.map((x, i) => <Image key={x} src={PEOPLE_PHOTOS[i]} alt="" placeholder="blur" sizes="84px" />)}</div>
           </div>
           <ul className="chips">{AUDIENCE.map((x) => <li key={x}><T>{x}</T></li>)}</ul>
         </div>
