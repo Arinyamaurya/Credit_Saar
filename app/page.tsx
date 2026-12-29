@@ -2,38 +2,35 @@ import Image from "next/image";
 import Link from "next/link";
 import T from "./components/T";
 import { Certificate } from "./components/art";
+import CreditQuiz from "./components/CreditQuiz";
 import Download from "./components/Download";
 import HandPhone from "./components/HandPhone";
 import Qr from "./components/Qr";
-import ReportReader from "./components/ReportReader";
 import Simulator from "./components/Simulator";
 import Topics from "./components/Topics";
 import { Faq, PlayBadge } from "./components/ui";
 import { APP_FEATURES, AUDIENCE, COURSE_PATH, FAQS, LEARN, NO_GUARANTEE, OUTCOMES } from "./lib/data";
-import { HERO, HOME, LEARN_PHOTOS, PEOPLE_PHOTOS } from "./photos";
+import { HOME, LEARN_PHOTOS, PEOPLE_PHOTOS } from "./photos";
 
 export default function Home() {
   return (
     <>
-      <section className="hero home shot">
-        <div className="wrap hero-in">
-          <div>
-            <h1>
-              <span><T k="h1x">Understand credit.</T></span>{" "}
-              <span><T k="h1y">Make better decisions.</T></span>{" "}
-              <span><T k="h1z">Build confidence.</T></span>
-            </h1>
-            <p className="lead"><T k="lead2">CreditSaar is a practical credit education app. Learn about credit scores, credit reports, repayment behaviour and responsible borrowing through guided video lessons and real-world case studies.</T></p>
-            <div className="row">
+      <section className="hq">
+        <CreditQuiz>
+          <h1>
+            <span><T k="h1x">Understand credit.</T></span>{" "}
+            <span><T k="h1y">Make better decisions.</T></span>{" "}
+            <span><T k="h1z">Build confidence.</T></span>
+          </h1>
+        </CreditQuiz>
+        <div className="hq-low">
+          <div className="wrap">
+            <p><T k="lead2">CreditSaar is a practical credit education app. Learn about credit scores, credit reports, repayment behaviour and responsible borrowing through guided video lessons and real-world case studies.</T></p>
+            <div className="hq-get">
               <PlayBadge label="Get the CreditSaar app on Google Play" />
-              <Link className="btn outline-w" href={COURSE_PATH}><T k="see2">See what the course covers</T></Link>
+              <Link className="course" href={COURSE_PATH}><T k="see2">See what the course covers</T><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></Link>
             </div>
-            <p className="meta"><T k="free">Start with the free introduction.</T></p>
             <Qr />
-          </div>
-          <div className="hero-side">
-            <div className="hero-photo"><Image src={HERO} alt="" preload placeholder="blur" sizes="(max-width: 1199px) 100vw, 64vw" /></div>
-            <ReportReader />
           </div>
         </div>
       </section>
